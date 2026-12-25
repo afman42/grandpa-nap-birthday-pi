@@ -345,11 +345,14 @@ def armchair():
     # wingback front-on
     form([(280, 902), (280, 330), (744, 330), (744, 902)], 'chair', 8.0)
     form([(294, 900), (294, 334), (730, 334), (730, 900)], 'chair2', 8.0)
-    # rolled arms
-    ell(280, 330, 40, 44, 'chair')
-    ell(744, 330, 40, 44, 'chair')
-    ell(286, 330, 26, 28, 'chair2')
-    ell(738, 330, 26, 28, 'chair2')
+    # Padded wings frame the smaller head; rolled arms sit beside the lap.
+    for x, angle in ((337, -0.12), (687, 0.12)):
+        oe(x, 455, 43, 139, 'chair3', 7, angle)
+        ell(x, 470, 25, 109, 'chair', angle)
+    for x in (295, 729):
+        oe(x, 730, 35, 117, 'chair', 7)
+        oe(x, 626, 39, 35, 'chair3', 7)
+        ell(x, 627, 21, 18, 'chair2')
     # cushion behind grandpa
     ell(512, 320, 186, 62, 'chair2')
     ell(512, 318, 174, 50, 'chair')
@@ -369,44 +372,38 @@ def armchair():
 
 
 def grandpa():
-    soft(512, 604, 270, 210, 'ink', 0.14)
-    ell(512, 604, 262, 204, 'skin')
-    ell(512, 602, 250, 194, 'skin2')
-    # head shape
-    ell(512, 420, 186, 152, 'skin')
-    ell(512, 418, 180, 148, 'skin2')
-    # side hair tufts
-    ell(330, 418, 58, 44, 'hair')
-    ell(694, 418, 58, 44, 'hair')
-    ell(330, 418, 34, 30, 'hair2')
-    ell(694, 418, 34, 30, 'hair2')
-    # bald head dome shading
-    ell(512, 392, 116, 94, 'skin3')
-    # Two closed eyes and round glasses slipped below them, slightly askew.
-    for x, y in ((446, 422), (568, 412)):
-        st(qbez((x-24, y), (x, y+19), (x+24, y-2)), 'ink', 6)
-        st(qbez((x-23, y-22), (x, y-33), (x+23, y-24)), 'hair', 8)
-        oe(x, y+35, 36, 27, 'glass', 4)
-        ell(x, y+35, 31, 22, 'skin2')
-        st([(x-18, y+34), (x-7, y+24)], 'white', 3)
-    st(qbez((483, 456), (506, 432), (531, 446)), 'glass', 5)
-    st([(406, 456), (358, 432)], 'glass', 5)
-    st([(608, 446), (660, 423)], 'glass', 5)
-    oe(508, 477, 24, 18, 'skin2', 4)
-    # mustache big
-    poly([(348, 482), (676, 482), (670, 494), (512, 520), (354, 494)], 'ink')
-    poly([(356, 484), (668, 484), (664, 496), (512, 516), (360, 496)], 'white')
-    ell(512, 496, 62, 20, 'ink')
-    ell(512, 496, 38, 14, 'white')
-    # mouth slightly open
-    ell(512, 522, 14, 24, 'ink')
-    ell(512, 522, 8, 16, 'skin')
-    # snore bubble
-    ell(528, 512, 24, 24, 'ink', ) if False else ell(528, 512, 24, 24, 'ink')
-    ell(528, 512, 16, 16, 'skin')
-    ell(536, 508, 4, 4, 'white')
-    # crooked party hat tilted opposite head tilt
-    phat(512, 300, 84, 76, 'rose', 'gold', -0.20, 14)
+    soft(512, 530, 132, 85, 'ink', 0.14)
+    # Small skin ears, white tufts above them; head stays inside chair wings.
+    for x in (396, 634):
+        oe(x, 459, 12, 21, 'skin', 4)
+        st(qbez((x-3, 450), (x+5, 459), (x-2, 468)), 'skin3', 3)
+    oe(515, 445, 105, 116, 'skin', 6, -0.10)
+    ell(550, 473, 55, 69, 'skin2', -0.1)
+    ell(485, 369, 42, 18, 'cake', -0.15)
+    for x, y in ((411, 413), (407, 431), (619, 405), (623, 424)):
+        oe(x, y, 15, 16, 'hair', 3)
+        st([(x-5, y-4), (x+3, y+5)], 'hair2', 2)
+    # Separate closed-eye arcs and slipped, askew spectacles.
+    for x, y in ((468, 428), (554, 418)):
+        st(qbez((x-19, y), (x, y+15), (x+19, y-2)), 'ink', 5)
+        st(qbez((x-18, y-20), (x, y-29), (x+18, y-22)), 'hair', 7)
+        oe(x, y+33, 28, 23, 'glass', 3)
+        ell(x, y+33, 24, 19, 'skin2')
+        st([(x-14, y+32), (x-5, y+24)], 'white', 3)
+    st(qbez((497, 461), (510, 443), (525, 451)), 'glass', 5)
+    st([(436, 460), (410, 448)], 'glass', 4)
+    st([(586, 451), (618, 438)], 'glass', 4)
+    # Open mouth below two bushy, rounded moustache lobes.
+    oe(516, 531, 12, 18, 'ink', 2)
+    ell(519, 538, 6, 5, 'rose2')
+    for x, angle in ((481, -0.23), (546, 0.16)):
+        oe(x, 505, 33, 21, 'hair', 4, angle)
+        for dx in (-14, 0, 14):
+            st(qbez((x+dx-4, 504), (x+dx, 510), (x+dx+4, 513)), 'hair2', 2)
+    oe(513, 481, 20, 16, 'skin2', 4)
+    oe(539, 541, 15, 15, 'lens', 2)
+    ell(534, 536, 4, 4, 'white')
+    phat(512, 338, 84, 76, 'rose', 'gold', -0.20, 14)
     # body cardigan over shirt
     rect(310, 564, 714, 622, 'shirt')
     form([(310, 600), (714, 600), (714, 770), (310, 770)], 'card', 8.0)
@@ -485,50 +482,51 @@ def phat(cx, cy, w, h, c1, c2, rot, pom):
 
 # ------------------------------------------------------------ family figures
 def woman_cake():
-    # tiptoeing in, holding cake at chest height, mouth mid-shout
-    soft(180, 776, 140, 20, 'fl_b')
-    out_ell(132, 752, 22, 13, 'red', 5)
-    out_ell(238, 754, 22, 13, 'red', 5)
-    st([(140, 660), (146, 706)], 'ink', 14)  # legs
-    st([(216, 662), (226, 706)], 'ink', 14)
-    poly([(120, 586), (244, 578), (272, 752), (104, 750)], 'ink')
-    poly([(128, 588), (236, 580), (264, 744), (112, 742)], 'rose')
-    poly([(176, 590), (236, 582), (258, 742), (176, 738)], 'rose2')
-    # head leaning back
-    oe(156, 522, 48, 54, 'skin', 6)
-    ell(156, 540, 40, 30, 'rose2')
-    # open shout mouth -> grimace
-    poly([(126, 528), (168, 534), (150, 552)], 'ink')
-    ell(126, 526, 8, 6, 'white')
-    # raised brow + wide eyes
-    st(qbez((112, 496), (126, 490), (140, 498), 10), 'ink', 4)
-    st(qbez((164, 496), (178, 488), (190, 494), 10), 'ink', 4)
-    oe(126, 522, 9, 10, 'white', 3)
-    oe(172, 520, 9, 10, 'white', 3)
-    ell(126, 524, 4, 5, 'ink')
-    ell(172, 522, 4, 5, 'ink')
-    # party hat
-    phat(158, 476, 60, 58, 'teal', 'gold', -0.28, 10)
-    # arms holding plate up
-    st([(150, 600), (210, 620)], 'skin', 16)
-    st([(240, 596), (252, 616)], 'skin', 16)
-    oe(214, 622, 16, 14, 'skin', 3)
-    oe(248, 610, 14, 13, 'skin', 3)
-    # plate + cake with 5 lit candles
-    ell(280, 616, 92, 18, 'ink')
-    ell(280, 612, 84, 14, 'frost')
-    poly([(258, 612), (302, 612), (302, 562), (258, 562)], 'ink')
-    poly([(262, 612), (298, 612), (298, 566), (262, 566)], 'cake')
-    ell(298, 566, 24, 8, 'frost')
-    ell(262, 566, 24, 8, 'frost')
-    ell(280, 566, 26, 9, 'frost')
-    for dx in (-20, -10, 0, 10, 20):
-        x = 280 + dx
-        st([(x, 570), (x, 546)], 'ink', 10)
-        st([(x, 570), (x, 548)], 'candle', 6)
-        ell(x, 540, 6, 10, 'ink')
-        ell(x, 540, 4, 7, 'flame')
-        ell(x, 540, 2, 3, 'flame2')
+    # Figure behind the raised cake, with face above and bent arms below plate.
+    soft(147, 820, 89, 18, 'fl_b')
+    for x in (108, 180):
+        st([(x, 750), (x-5, 804)], 'ink', 19)
+        st([(x, 750), (x-5, 804)], 'skin2', 11)
+        oe(x-10, 813, 24, 12, 'red', 5)
+    st([(136, 443), (141, 480)], 'ink', 27)
+    st([(136, 443), (141, 480)], 'skin', 17)
+    dress = qbez((73, 514), (80, 470), (139, 475))
+    dress += qbez((139, 475), (202, 471), (216, 519))[1:]
+    dress += [(225, 756)] + qbez((225, 756), (143, 775), (62, 754))[1:]
+    form(dress, 'rose', 6)
+    poly([(158, 485), (204, 508), (218, 750), (161, 760)], 'rose2')
+    for arm in ([(85, 523), (48, 650), (111, 656)],
+                [(201, 523), (255, 676), (274, 650)]):
+        st(arm, 'ink', 25)
+        st(arm, 'skin', 15)
+    oe(136, 401, 41, 48, 'skin', 6)
+    ell(107, 377, 13, 25, 'rose2', 0.3)
+    for x, y in ((117, 399), (155, 397)):
+        oe(x, y, 9, 11, 'white', 3)
+        ell(x+2, y+2, 4, 5, 'ink')
+        st(qbez((x-10, y-22), (x, y-29), (x+10, y-24)), 'ink', 4)
+    oe(137, 426, 10, 13, 'ink', 2)
+    phat(136, 357, 60, 58, 'teal', 'gold', -0.28, 10)
+    oe(111, 653, 17, 12, 'skin', 3)
+    oe(274, 650, 17, 12, 'skin', 3)
+    # Large three-tier silhouette, wholly above the lowered child's hat.
+    oe(190, 641, 123, 14, 'frost', 4)
+    for top, bottom, radius in ((590, 633, 112), (547, 588, 86), (511, 545, 60)):
+        form([(190-radius, top), (190+radius, top),
+              (190+radius, bottom), (190-radius, bottom)], 'cake', 3)
+        ell(190, bottom-2, radius, 7, 'frost2')
+        st([(195-radius, bottom-14), (185+radius, bottom-14)], 'rose3', 5)
+        oe(190, top, radius, 10, 'frost', 3)
+        for dx, length in ((-0.78, 13), (-0.35, 19), (0.1, 12), (0.62, 17)):
+            x = 190 + radius*dx
+            st([(x, top+3), (x, top+length)], 'frost', 10)
+    for x in (146, 168, 190, 212, 234):
+        st([(x, 508), (x, 484)], 'ink', 10)
+        st([(x, 508), (x, 484)], 'candle', 6)
+        st([(x-2, 500), (x+2, 495)], 'white', 2)
+        st([(x, 482), (x, 478)], 'ink', 2)
+        oe(x, 471, 6, 11, 'flame', 2)
+        ell(x, 474, 3, 6, 'flame2')
 
 def man_jump():
     soft(846, 806, 140, 22, 'fl_b')
@@ -539,13 +537,20 @@ def man_jump():
     st([(896, 704), (900, 768)], 'ink', 16)
     st([(780, 760), (756, 786)], 'ink', 16)
     st([(900, 768), (930, 794)], 'ink', 16)
-    # torso leaning
-    poly([(734, 560), (862, 540), (884, 700), (742, 700)], 'ink')
-    poly([(740, 562), (856, 544), (876, 694), (748, 694)], 'blue')
-    poly([(800, 560), (856, 546), (872, 694), (820, 694)], 'blue2')
-    # arms thrown up shock
-    st([(748, 560), (704, 508)], 'ink', 16)
-    st([(856, 548), (922, 500)], 'ink', 16)
+    # Neck and curved shoulders connect head, raised arms and bent legs.
+    st([(810, 511), (810, 554)], 'ink', 28)
+    st([(810, 511), (810, 554)], 'skin', 18)
+    torso = qbez((740, 582), (735, 544), (789, 546))
+    torso += qbez((789, 546), (852, 522), (866, 558))[1:]
+    torso += [(880, 696), (748, 696)]
+    form(torso, 'blue', 6)
+    poly([(810, 548), (856, 546), (872, 690), (820, 690)], 'blue2')
+    for arm in ([(750, 562), (721, 553), (700, 498)],
+                [(855, 551), (890, 536), (930, 488)]):
+        st(arm, 'ink', 24)
+        st(arm, 'skin', 14)
+    for x, y in ((750, 565), (857, 553)):
+        oe(x, y, 18, 23, 'blue', 4)
     oe(700, 498, 18, 15, 'skin', 4)
     oe(930, 488, 18, 15, 'skin', 4)
     # head
@@ -568,44 +573,58 @@ def man_jump():
     balloon(1016, 330, 36, 46, 'teal', 'teal2', (928, 528), 0.7)
 
 def kid_blower():
-    soft(244, 954, 110, 16, 'fl_b')
-    out_ell(196, 924, 20, 12, 'gold', 5)
-    out_ell(300, 926, 20, 12, 'gold', 5)
-    st([(208, 838), (206, 896)], 'ink', 13)
-    st([(284, 838), (292, 898)], 'ink', 13)
-    poly([(178, 750), (316, 750), (334, 908), (158, 908)], 'ink')
-    poly([(186, 752), (308, 752), (324, 902), (170, 902)], 'green')
-    poly([(250, 752), (308, 752), (320, 900), (250, 900)], 'lime')
-    # head
-    oe(246, 704, 40, 42, 'skin', 6)
-    # puffed cheeks
-    ell(214, 716, 12, 13, 'pink')
-    ell(280, 716, 12, 13, 'pink')
-    # wide eyes
-    oe(224, 702, 8, 9, 'white', 3)
-    oe(270, 702, 8, 9, 'white', 3)
-    ell(224, 704, 4, 4, 'ink')
-    ell(270, 704, 4, 4, 'ink')
-    st(qbez((210, 682), (224, 676), (238, 682), 8), 'ink', 4)
-    st(qbez((256, 682), (270, 676), (284, 682), 8), 'ink', 4)
-    # party blower toward grandpa
-    st([(256, 724), (322, 736)], 'ink', 10)
-    st([(258, 724), (318, 735)], 'blow2' if 'blow2' in P else 'red', 6)
-    # blower tongue uncurled
-    poly([(322, 736), (336, 726), (388, 708), (364, 736), (398, 716)], 'ink')
-    poly([(322, 736), (332, 728), (382, 710), (360, 734), (392, 718)], 'red2')
-    # hat
-    phat(246, 664, 56, 54, 'purple', 'gold', -0.1, 9)
+    # Lowered figure leaves every cake tier and candle unobstructed.
+    soft(244, 967, 94, 14, 'fl_b')
+    for x in (211, 282):
+        st([(x, 900), (x, 947)], 'ink', 22)
+        st([(x, 900), (x, 947)], 'khaki', 13)
+        oe(x-6, 954, 20, 12, 'gold', 5)
+    st([(246, 802), (246, 835)], 'ink', 25)
+    st([(246, 802), (246, 835)], 'skin', 15)
+    torso = qbez((184, 855), (186, 815), (246, 824))
+    torso += qbez((246, 824), (301, 813), (307, 853))[1:]
+    torso += [(308, 906), (183, 906)]
+    form(torso, 'green', 5)
+    poly([(250, 827), (293, 836), (302, 900), (250, 900)], 'lime')
+    for arm in ([(191, 845), (174, 886), (205, 894)],
+                [(298, 845), (318, 823), (302, 793)]):
+        st(arm, 'ink', 22)
+        st(arm, 'skin', 13)
+    oe(205, 894, 12, 10, 'skin', 3)
+    oe(302, 793, 11, 10, 'skin', 3)
+    oe(246, 770, 40, 42, 'skin', 6)
+    ell(214, 782, 12, 13, 'pink')
+    ell(280, 782, 12, 13, 'pink')
+    for x in (224, 270):
+        oe(x, 768, 8, 9, 'white', 3)
+        ell(x, 770, 4, 4, 'ink')
+        st(qbez((x-14, 748), (x, 742), (x+14, 748)), 'ink', 4)
+    st([(256, 790), (322, 802)], 'ink', 10)
+    st([(258, 790), (318, 801)], 'red', 6)
+    poly([(322, 802), (336, 792), (388, 774), (364, 802), (398, 782)], 'ink')
+    poly([(322, 802), (332, 794), (382, 776), (360, 800), (392, 784)], 'red2')
+    phat(246, 730, 56, 54, 'purple', 'gold', -0.1, 9)
 
 def grandma():
     soft(800, 954, 110, 16, 'fl_b')
     out_ell(738, 932, 20, 12, 'purple', 5)
     out_ell(852, 934, 20, 12, 'purple', 5)
-    st([(756, 862), (756, 910)], 'ink', 14)
-    st([(834, 862), (844, 912)], 'ink', 14)
-    poly([(704, 776), (886, 776), (894, 924), (694, 924)], 'ink')
-    poly([(712, 780), (878, 780), (886, 918), (704, 918)], 'violet')
-    poly([(760, 786), (820, 786), (828, 916), (752, 916)], 'purple')
+    for leg in ([(756, 895), (749, 925)], [(834, 895), (847, 927)]):
+        st(leg, 'ink', 21)
+        st(leg, 'skin2', 13)
+    st([(794, 742), (794, 778)], 'ink', 29)
+    st([(794, 742), (794, 778)], 'skin', 19)
+    dress = qbez((710, 804), (710, 763), (760, 767))
+    dress += qbez((760, 767), (864, 754), (878, 801))[1:]
+    dress += [(889, 906)] + qbez((889, 906), (796, 929), (701, 905))[1:]
+    form(dress, 'violet', 6)
+    poly([(760, 780), (820, 780), (828, 916), (752, 916)], 'purple')
+    for arm in ([(725, 789), (716, 759), (756, 722)],
+                [(864, 789), (907, 756), (906, 694)]):
+        st(arm, 'ink', 23)
+        st(arm, 'skin', 14)
+    oe(725, 791, 16, 22, 'violet', 4)
+    oe(864, 791, 16, 22, 'violet', 4)
     # head
     oe(794, 700, 44, 48, 'skin', 6)
     ell(846, 668, 30, 34, 'white')
@@ -627,13 +646,21 @@ def grandma():
     ell(824, 692, 4, 4, 'ink')
     st(qbez((748, 676), (762, 670), (776, 676), 8), 'ink', 4)
     st(qbez((808, 674), (822, 668), (836, 674), 8), 'ink', 4)
-    # waving hand
-    st([(868, 720), (900, 700)], 'ink', 12)
+    # Waving hand at the end of the connected raised arm.
     oe(906, 694, 12, 11, 'skin', 3)
     # hat
     phat(794, 650, 66, 62, 'rose', 'gold', -0.14, 10)
 
 def teen_peek():
+    st([(512, 286), (512, 314)], 'ink', 24)
+    st([(512, 286), (512, 314)], 'skin', 15)
+    shoulders = qbez((449, 329), (451, 303), (484, 307))
+    shoulders += qbez((484, 307), (563, 296), (574, 329))[1:]
+    form(shoulders + [(574, 339), (450, 339)], 'lime', 4)
+    for arm in ([(461, 323), (470, 283), (498, 258)],
+                [(561, 321), (550, 281), (528, 256)]):
+        st(arm, 'ink', 17)
+        st(arm, 'skin', 10)
     oe(512, 240, 52, 58, 'skin', 6)
     ell(540, 214, 34, 38, 'lime')
     # hands over mouth
@@ -660,9 +687,10 @@ def confetti(g):
         c = cols[int(g() * len(cols))]
         # Keep facial expressions unobscured; celebration stays suspended around them.
         if ((330 < x < 704 and 280 < y < 560) or
-                (100 < x < 210 and 475 < y < 580) or
+                (65 < x < 315 and 455 < y < 660) or
+                (88 < x < 183 and 345 < y < 455) or
                 (748 < x < 865 and 420 < y < 520) or
-                (200 < x < 290 and 665 < y < 750) or
+                (200 < x < 290 and 725 < y < 815) or
                 (740 < x < 844 and 650 < y < 750)):
             continue
         if g() < 0.35:
@@ -693,12 +721,12 @@ def main():
     bunting()
     balloons()
     armchair()
+    teen_peek()
     grandpa()
     woman_cake()
     man_jump()
     kid_blower()
     grandma()
-    teen_peek()
     giftbox()
     g = lcg(0xC0FF33)
     confetti(g)
